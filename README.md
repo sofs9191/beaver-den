@@ -40,7 +40,9 @@ Each folder is self-contained, with its own `index.html`, `style.css` and `scrip
 scan of one site limited to that site plus its six services.
 
 The CMP loader script for each template sits in the `<head>` of its `index.html`. TCF and UK TCF
-also load the TCF stub just before the loader.
+also load the TCF stub just before the loader. Most sites use the v3 loader
+(`web.cmp.usercentrics.eu/ui/loader.js`); GDPR, UK GDPR and Brazil use the v2 loader
+(`app.usercentrics.eu/browser-ui/latest/loader.js`). GDPR also loads the v3 autoblocker.
 
 The repo root `index.html` is the **hub**, served by GitHub Pages at
 `https://sofs9191.github.io/beaver-den/`. It has no CMP, so it doubles as a control page: the same
@@ -75,7 +77,8 @@ These three test CMP features rather than a legal template. Each has the usual s
 - **Age Verification:** the age gate is configured in the CMP admin (Appearance → Layout → Age
   Verification Gate), so the page only needs the loader. Use `/under-age` as the gate's redirect
   target. That page loads no CMP, no third parties and no links.
-- **DSR:** a privacy-rights page with a marked spot for the DSR form snippet.
+- **DSR:** a privacy-rights page with a button that opens the hosted DSR request form in a new
+  tab. The form can't be embedded, because it only allows framing on its own domain.
 
 ## Financial services (Mexico only)
 
